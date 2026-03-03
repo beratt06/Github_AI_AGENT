@@ -1,0 +1,557 @@
+﻿/* ============================================================
+   styles.css — GitHub AI Code Assistant v2.0
+   ============================================================ */
+
+/* ── Design Tokens ─────────────────────────────────────────── */
+:root {
+  --bg-panel: rgba(13, 17, 23, 0.96);
+  --bg-card:  rgba(22, 27, 34, 0.8);
+  --accent:   #7c3aed;
+  --accent2:  #3b82f6;
+  --accent-glow: rgba(124, 58, 237, 0.35);
+  --grad:     linear-gradient(135deg, var(--accent), var(--accent2));
+  --text:     #e6edf3;
+  --text-muted: #8b949e;
+  --border:   rgba(255, 255, 255, 0.08);
+  --ease:     all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Badge colors */
+  --badge-low-bg:    rgba(63, 185, 80, 0.15);
+  --badge-low-fg:    #3fb950;
+  --badge-low-bd:    rgba(63, 185, 80, 0.3);
+  --badge-medium-bg: rgba(210, 153, 34, 0.15);
+  --badge-medium-fg: #d29922;
+  --badge-medium-bd: rgba(210, 153, 34, 0.3);
+  --badge-high-bg:   rgba(248, 81, 73, 0.15);
+  --badge-high-fg:   #f85149;
+  --badge-high-bd:   rgba(248, 81, 73, 0.3);
+  --badge-low:       var(--badge-low-fg);
+  --badge-medium:    var(--badge-medium-fg);
+  --badge-high:      var(--badge-high-fg);
+}
+
+/* ═══════════════════════════════════════════════════════════
+   FILE MODE: Side Panel
+   ═══════════════════════════════════════════════════════════ */
+
+#gh-ai-side-panel {
+  position: fixed;
+  top: 60px;
+  right: 20px;
+  width: 360px;
+  height: calc(100vh - 80px);
+  background: var(--bg-panel);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  z-index: 10000;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 16px 48px rgba(0,0,0,0.6), 0 0 0 1px var(--border);
+  color: var(--text);
+  overflow: hidden;
+  animation: gh-ai-slide-in 0.35s ease-out;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 14px;
+}
+
+#gh-ai-side-panel.gh-ai-panel-hidden { display: none !important; }
+
+@keyframes gh-ai-slide-in {
+  from { transform: translateX(380px); opacity: 0; }
+  to   { transform: translateX(0);     opacity: 1; }
+}
+
+/* Header */
+.gh-ai-panel-header {
+  padding: 16px 18px;
+  background: rgba(0,0,0,0.25);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.gh-ai-panel-header-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.gh-ai-panel-logo {
+  width: 32px; height: 32px;
+  background: var(--grad);
+  border-radius: 9px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 17px;
+  box-shadow: 0 0 12px var(--accent-glow);
+  flex-shrink: 0;
+}
+
+.gh-ai-panel-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: -0.3px;
+  line-height: 1.2;
+}
+
+.gh-ai-panel-subtitle {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 1px;
+}
+
+.gh-ai-panel-close {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  width: 26px; height: 26px;
+  border-radius: 7px;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px;
+  transition: var(--ease);
+  flex-shrink: 0;
+}
+
+.gh-ai-panel-close:hover {
+  background: rgba(248, 81, 73, 0.15);
+  border-color: rgba(248, 81, 73, 0.4);
+  color: #f85149;
+}
+
+/* Body */
+.gh-ai-panel-body {
+  padding: 14px;
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.gh-ai-panel-body::-webkit-scrollbar { width: 5px; }
+.gh-ai-panel-body::-webkit-scrollbar-track { background: transparent; }
+.gh-ai-panel-body::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 3px; }
+
+/* Action Buttons Grid */
+.gh-ai-btn-group {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.gh-ai-action-btn {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  padding: 11px 8px;
+  color: var(--text);
+  cursor: pointer;
+  transition: var(--ease);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  text-align: center;
+}
+
+.gh-ai-action-btn:hover {
+  background: rgba(124, 58, 237, 0.1);
+  border-color: rgba(124, 58, 237, 0.5);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 14px rgba(124, 58, 237, 0.15);
+}
+
+.gh-ai-action-btn.active {
+  background: var(--grad);
+  border-color: transparent;
+  box-shadow: 0 4px 14px var(--accent-glow);
+}
+
+.gh-ai-action-btn .btn-icon  { font-size: 19px; }
+.gh-ai-action-btn .btn-label { font-size: 11px; font-weight: 600; letter-spacing: 0.1px; }
+
+/* Results container */
+.gh-ai-results-container { flex: 1; min-height: 0; }
+
+.gh-ai-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  color: var(--text-muted);
+  text-align: center;
+  gap: 10px;
+}
+
+.gh-ai-placeholder-icon { font-size: 32px; opacity: 0.5; }
+.gh-ai-placeholder p    { font-size: 12px; line-height: 1.5; }
+
+/* Loading */
+.gh-ai-loading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 28px 16px;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+/* Result sections */
+.gh-ai-result-section { animation: gh-ai-fade-up 0.4s ease; }
+
+@keyframes gh-ai-fade-up {
+  from { transform: translateY(8px); opacity: 0; }
+  to   { transform: translateY(0);   opacity: 1; }
+}
+
+/* Cards */
+.gh-ai-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  overflow: hidden;
+  margin-bottom: 10px;
+}
+
+.gh-ai-card-header {
+  padding: 10px 14px;
+  background: rgba(255,255,255,0.04);
+  border-bottom: 1px solid var(--border);
+  font-weight: 600;
+  font-size: 12px;
+  letter-spacing: 0.2px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.gh-ai-card-body {
+  padding: 14px;
+  font-size: 13px;
+  line-height: 1.65;
+  color: #c9d1d9;
+}
+
+.gh-ai-card-body code {
+  background: #161b22;
+  padding: 1px 5px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-family: 'SFMono-Regular', Consolas, monospace;
+  color: #79c0ff;
+}
+
+.gh-ai-card-body ul { padding-left: 18px; margin: 6px 0; }
+.gh-ai-card-body li { margin-bottom: 4px; }
+
+.gh-ai-card-error {
+  border-color: rgba(248, 81, 73, 0.4) !important;
+  background: rgba(248, 81, 73, 0.05) !important;
+}
+
+.gh-ai-card-error .gh-ai-card-header { color: #f85149; }
+
+.gh-ai-card-security.risk-high   { border-left: 3px solid var(--badge-high); }
+.gh-ai-card-security.risk-medium { border-left: 3px solid var(--badge-medium); }
+.gh-ai-card-security.risk-low    { border-left: 3px solid var(--badge-low); }
+
+/* Metric rows */
+.gh-ai-metric-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 7px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+}
+
+.gh-ai-metric-row:last-of-type { border-bottom: none; }
+
+.gh-ai-metric-issue {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+  font-size: 13px;
+}
+
+.gh-ai-metric-issue strong {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--text-muted);
+}
+
+.gh-ai-metric-issue p { margin-top: 5px; color: #c9d1d9; }
+
+/* Badge Pills */
+.gh-ai-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 99px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  white-space: nowrap;
+}
+
+.gh-ai-badge.low    { background: var(--badge-low-bg);    color: var(--badge-low-fg);    border: 1px solid var(--badge-low-bd);    }
+.gh-ai-badge.medium { background: var(--badge-medium-bg); color: var(--badge-medium-fg); border: 1px solid var(--badge-medium-bd); }
+.gh-ai-badge.high   { background: var(--badge-high-bg);   color: var(--badge-high-fg);   border: 1px solid var(--badge-high-bd);   }
+
+/* Score Gauge */
+.gh-ai-gauge-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  margin-bottom: 10px;
+}
+
+.gh-ai-gauge {
+  position: relative;
+  width: 110px; height: 110px;
+}
+
+.gh-ai-gauge svg { transform: rotate(-90deg); }
+
+.gh-ai-gauge circle {
+  fill: none;
+  stroke-width: 9;
+  stroke-linecap: round;
+}
+
+.gh-ai-gauge-bg  { stroke: rgba(255,255,255,0.05); }
+
+.gh-ai-gauge-top {
+  stroke-dasharray: 283;
+  stroke-dashoffset: 283;
+  transition: stroke-dashoffset 1s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.gh-ai-gauge-val {
+  position: absolute;
+  inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 30px;
+  font-weight: 800;
+}
+
+.gh-ai-gauge-label {
+  margin-top: 8px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+/* Code blocks */
+.gh-ai-code-preview {
+  background: #0d1117;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  margin-top: 8px;
+  overflow-x: auto;
+}
+
+.gh-ai-code-preview pre {
+  padding: 12px;
+  font-family: 'SFMono-Regular', Consolas, monospace;
+  font-size: 12px;
+  line-height: 1.5;
+  color: #c9d1d9;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+/* Spinner */
+.gh-ai-spinner {
+  width: 18px; height: 18px;
+  border: 2px solid rgba(124, 58, 237, 0.2);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: gh-ai-spin 0.75s linear infinite;
+  flex-shrink: 0;
+}
+
+@keyframes gh-ai-spin { to { transform: rotate(360deg); } }
+
+/* ── Floating Action Button (re-open panel) ────────────────── */
+#gh-ai-fab {
+  position: fixed;
+  bottom: 30px;
+  right: 24px;
+  width: 48px; height: 48px;
+  background: var(--grad);
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  z-index: 9999;
+  font-size: 22px;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 4px 20px rgba(124, 58, 237, 0.5);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+#gh-ai-fab:hover {
+  transform: scale(1.1);
+  box-shadow: 0 6px 28px rgba(124, 58, 237, 0.6);
+}
+
+/* ═══════════════════════════════════════════════════════════
+   REPO MODE: Analyze Button & Dashboard
+   ═══════════════════════════════════════════════════════════ */
+
+.gh-ai-repo-btn-wrapper {
+  margin: 12px 0;
+}
+
+#gh-ai-repo-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 20px;
+  background: var(--grad);
+  border: none;
+  border-radius: 10px;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--ease);
+  box-shadow: 0 4px 14px rgba(124, 58, 237, 0.3);
+  position: relative;
+  overflow: hidden;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+#gh-ai-repo-btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(255,255,255,0);
+  transition: background 0.2s;
+}
+
+#gh-ai-repo-btn:hover::after { background: rgba(255,255,255,0.08); }
+#gh-ai-repo-btn:disabled { opacity: 0.65; cursor: not-allowed; }
+#gh-ai-repo-btn .btn-icon { font-size: 16px; }
+#gh-ai-repo-btn .gh-ai-spinner { border-color: rgba(255,255,255,0.25); border-top-color: #fff; }
+
+/* Repo Dashboard */
+#gh-ai-repo-dashboard {
+  background: rgba(13, 17, 23, 0.95);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 22px;
+  margin: 14px 0 20px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+  animation: gh-ai-fade-up 0.4s ease;
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 14px;
+}
+
+.gh-repo-dashboard-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.gh-repo-icon {
+  width: 44px; height: 44px;
+  background: var(--grad);
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px;
+  box-shadow: 0 0 18px var(--accent-glow);
+  flex-shrink: 0;
+}
+
+.gh-repo-close-btn {
+  margin-left: auto;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  width: 28px; height: 28px;
+  border-radius: 7px;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px;
+  transition: var(--ease);
+}
+
+.gh-repo-close-btn:hover {
+  background: rgba(248, 81, 73, 0.15);
+  border-color: rgba(248, 81, 73, 0.4);
+  color: #f85149;
+}
+
+.gh-repo-meta {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.gh-meta-item {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+
+.gh-meta-label {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  margin-bottom: 4px;
+}
+
+.gh-meta-val {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+/* Key Findings */
+.gh-ai-finding {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.gh-ai-finding:last-child { border-bottom: none; }
+
+.gh-ai-finding p {
+  margin-top: 5px;
+  font-size: 13px;
+  color: #c9d1d9;
+  line-height: 1.5;
+}
+
+.gh-finding-label {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.gh-finding-strength { color: var(--badge-low-fg); }
+.gh-finding-weakness { color: var(--badge-medium-fg); }
