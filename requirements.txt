@@ -1,0 +1,2 @@
+# Bu uzantı için herhangi bir Python bağımlılığı gerekmemektedir.
+# Gelecekte Python betikleri eklerseniz, gerekli paketleri buraya yazabilirsiniz.
